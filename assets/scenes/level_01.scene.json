@@ -1,0 +1,5707 @@
+{
+  "version": 11,
+  "name": "level_01",
+  "mode": "3d",
+  "entities": [
+    {
+      "name": "Player",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "CharacterBody3DComponent",
+          "fields": {
+            "radius": 0.35,
+            "height": 1.8,
+            "maxSlopeAngle": 0.8726646259971648,
+            "stepHeight": 0.4,
+            "stickToFloor": 0.5,
+            "mass": 70.0,
+            "pushStrength": 100.0,
+            "gravityScale": 1.0,
+            "useGravity": true,
+            "layer": 0,
+            "detectable": true
+          }
+        },
+        {
+          "type": "FirstPersonControllerComponent",
+          "fields": {
+            "walkSpeed": 4.2,
+            "sprintSpeed": 6.8,
+            "crouchSpeed": 2.0,
+            "backwardScale": 0.8,
+            "crouchHeight": 1.2,
+            "acceleration": 45.0,
+            "deceleration": 35.0,
+            "airAcceleration": 9.0,
+            "jumpSpeed": 5.2,
+            "coyoteTime": 0.12,
+            "jumpBuffer": 0.15,
+            "slideSpeed": 8.6,
+            "slideMinSpeed": 5.2,
+            "slideFriction": 5.5,
+            "slideCooldown": 0.6,
+            "mantleHeight": 1.9,
+            "vaultHeight": 1.15,
+            "mantleReach": 0.75,
+            "ladderSpeed": 2.6,
+            "leanDistance": 0.38,
+            "staminaDrain": 0.18,
+            "staminaRegen": 0.3,
+            "staminaDelay": 0.8,
+            "jumpStamina": 0.08,
+            "stepLength": 1.7,
+            "crouchToggle": false,
+            "fallLimit": 40.0,
+            "moveAction": "move",
+            "jumpAction": "jump",
+            "sprintAction": "sprint",
+            "crouchAction": "crouch",
+            "leanLeftAction": "leanLeft",
+            "leanRightAction": "leanRight"
+          }
+        },
+        {
+          "type": "FirstPersonInteractorComponent",
+          "fields": {
+            "reach": 2.4,
+            "holdDistance": 1.5,
+            "maxHoldMass": 40.0,
+            "throwSpeed": 11.0,
+            "interactAction": "interact",
+            "throwAction": "fire"
+          }
+        },
+        {
+          "type": "FirstPersonCombatComponent",
+          "fields": {
+            "items": [
+              "fists"
+            ],
+            "reserve": 0,
+            "fireAction": "fire",
+            "aimAction": "aim",
+            "reloadAction": "reload",
+            "nextAction": "nextItem",
+            "slotActions": [
+              "slot1",
+              "slot2",
+              "slot3"
+            ],
+            "aimToggle": false
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 100.0,
+            "regenRate": 12.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "InputComponent",
+          "fields": {
+            "playerIndex": 0
+          }
+        },
+        {
+          "type": "AudioListenerComponent",
+          "fields": {
+            "atCamera": false,
+            "faceCamera": true
+          }
+        },
+        {
+          "type": "ChildrenComponent",
+          "fields": {
+            "childIds": [
+              1,
+              2
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Body",
+      "parentName": "Player",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.14
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "FirstPersonBodyComponent",
+          "fields": {
+            "player": "Player",
+            "hidden": [
+              "Neck",
+              "Shoulder.L",
+              "Shoulder.R"
+            ],
+            "idleClip": "idle",
+            "walkClip": "walk",
+            "runClip": "run",
+            "fallClip": "jump_fall_1",
+            "walkSpeed": 1.82,
+            "runSpeed": 5.96,
+            "lookDownShift": 0.3
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 0,
+            "inheritTransform": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shadow",
+      "parentName": "Player",
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": true
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "FirstPersonBodyComponent",
+          "fields": {
+            "player": "Player",
+            "hidden": [],
+            "idleClip": "idle",
+            "walkClip": "walk",
+            "runClip": "run",
+            "fallClip": "jump_fall_1",
+            "walkSpeed": 1.82,
+            "runSpeed": 5.96,
+            "lookDownShift": 0.3
+          }
+        },
+        {
+          "type": "ParentComponent",
+          "fields": {
+            "parentId": 0,
+            "inheritTransform": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Camera",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -1.62,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "VirtualCameraComponent",
+          "fields": {
+            "priority": 10,
+            "enabled": true,
+            "standbyUpdate": "never",
+            "follow": {
+              "name": "Player"
+            },
+            "zoom": 1.0,
+            "dutch": 0.0,
+            "projection": "perspective",
+            "fieldOfView": 1.25,
+            "nearClip": 0.05,
+            "farClip": 400.0
+          }
+        },
+        {
+          "type": "FirstPersonComponent",
+          "fields": {
+            "eye": {
+              "x": 0.0,
+              "y": -1.62,
+              "z": 0.0
+            },
+            "yaw": 0.0,
+            "pitch": 0.0,
+            "minPitch": -1.45,
+            "maxPitch": 1.45
+          }
+        },
+        {
+          "type": "FirstPersonCameraComponent",
+          "fields": {
+            "player": "Player",
+            "sensitivity": 1.0,
+            "aimSensitivity": 0.6,
+            "invertY": false,
+            "smoothing": 0.0,
+            "standingEye": 1.62,
+            "crouchEye": 1.02,
+            "eyeSmoothing": 0.12,
+            "headBob": 1.0,
+            "bobHeight": 0.04,
+            "bobSway": 0.025,
+            "strafeTilt": 0.03,
+            "leanRoll": 0.17,
+            "landingDip": 0.14,
+            "sprintFov": 0.1,
+            "slideFov": 0.18
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hands",
+      "enabled": false,
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 14.549154235623462,
+              "y": -3.660233222517803,
+              "z": 19.146428081703476
+            },
+            "rotation": {
+              "x": 0.4580000000000004,
+              "y": -3.513592653589792,
+              "z": -4.641718326652941e-17
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/fp_arms.glb",
+            "materials": {},
+            "castShadows": false,
+            "visible": true,
+            "layer": "viewmodel",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "fists_idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "FirstPersonViewmodelComponent",
+          "fields": {
+            "player": "Player",
+            "fieldOfView": 1.0,
+            "aimFieldOfView": 0.82,
+            "sway": 1.0,
+            "inertia": 1.0,
+            "bob": 1.0,
+            "tuck": 1.0,
+            "carryClip": "carry",
+            "carryStartClip": "carry_start",
+            "throwClip": "throw",
+            "useClip": "interact",
+            "mantleClip": "mantle",
+            "ladderClip": "ladder"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Muzzle Flash",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -0.2005216462172339,
+              "y": -3.8571964974880033,
+              "z": 14.423298256936956
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Light3DComponent",
+          "fields": {
+            "kind": "point",
+            "color": 4294952586,
+            "intensity": 0.0,
+            "range": 7.0,
+            "innerConeAngle": 0.0,
+            "outerConeAngle": 0.7853981633974483
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ground",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ground.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 80.0,
+              "y": 1.0,
+              "z": 80.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.5,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "concrete"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sun",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -20.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": -0.9460424580298533,
+              "y": 0.5880026035475674,
+              "z": -0.3074593573842661
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Light3DComponent",
+          "fields": {
+            "kind": "directional",
+            "color": 4294964448,
+            "intensity": 3.2,
+            "range": 0.0,
+            "innerConeAngle": 0.0,
+            "outerConeAngle": 0.7853981633974483
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sky",
+      "parentName": null,
+      "components": [
+        {
+          "type": "EnvironmentComponent",
+          "fields": {
+            "sky": true,
+            "zenith": 4287280368,
+            "horizon": 4292930293,
+            "ground": 4288583567,
+            "background": 4279242772,
+            "ambientSky": 4288588480,
+            "ambientGround": 4285228383,
+            "exposure": 0.85,
+            "fog": true,
+            "fogColor": 4291351260,
+            "fogDensity": 0.006,
+            "fogStart": 40.0,
+            "reflections": true,
+            "reflectionStrength": 1.0,
+            "skybox": "",
+            "skyboxBlur": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ambience",
+      "parentName": null,
+      "components": [
+        {
+          "type": "AudioSourceComponent",
+          "fields": {
+            "path": "assets/audio/wind.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.3,
+            "pitch": 1.0,
+            "speed": 1.0,
+            "pan": 0.0,
+            "channel": "ambient",
+            "is3D": false,
+            "minDistance": 1.0,
+            "maxDistance": 50.0,
+            "rolloff": "inverse",
+            "dopplerLevel": 0.0,
+            "farCutoff": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Music",
+      "parentName": null,
+      "components": [
+        {
+          "type": "AudioStreamComponent",
+          "fields": {
+            "streamPath": "assets/audio/music.wav",
+            "loop": true,
+            "playOnAdd": true,
+            "volume": 0.1,
+            "channel": "music",
+            "fadeIn": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grass",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.02,
+              "z": -5.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 8.0,
+              "y": 0.04,
+              "z": 6.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/grass.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "grass"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vault Wall",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.45,
+              "z": 5.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 0.9,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_coral.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ledge",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.75,
+              "z": 12.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 1.5,
+              "z": 4.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "concrete"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.625,
+              "z": 14.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 1.25,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.5,
+              "z": 14.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 1.0,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.375,
+              "z": 15.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 0.75,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 4",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.25,
+              "z": 15.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 0.5,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Step 5",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.125,
+              "z": 16.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 4.0,
+              "y": 0.25,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tunnel Wall L",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -1.15,
+              "y": -1.3,
+              "z": 23.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 2.6,
+              "z": 4.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tunnel Wall R",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 1.15,
+              "y": -1.3,
+              "z": 23.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 2.6,
+              "z": 4.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tunnel Roof",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -1.45,
+              "z": 23.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.6,
+              "y": 0.3,
+              "z": 4.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Slide Strip",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.02,
+              "z": 28.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.4,
+              "y": 0.04,
+              "z": 6.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/metal.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Range Wall L",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -3.6,
+              "y": -1.5,
+              "z": 32.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.0,
+              "y": 3.0,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Range Wall R",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 3.6,
+              "y": -1.5,
+              "z": 32.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.0,
+              "y": 3.0,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gate Lintel",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -2.6,
+              "z": 32.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.2,
+              "y": 0.8,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gate",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -0.5,
+              "y": 0.0,
+              "z": 32.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/door.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 2.1,
+              "z": 0.08
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.5,
+              "y": -1.05,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Door3DComponent",
+          "fields": {
+            "openAngle": 1.7,
+            "speed": 3.0,
+            "locked": true,
+            "closeAfter": 0.0
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gate Switch",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 1.6,
+              "y": -1.25,
+              "z": 31.8
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/button.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.3,
+              "y": 0.3,
+              "z": 0.1
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Interactable3DComponent",
+          "fields": {
+            "prompt": "Open the gate",
+            "enabled": true,
+            "once": true
+          }
+        },
+        {
+          "type": "OpensDoor3DComponent",
+          "fields": {
+            "door": "Gate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Target 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -2.5,
+              "y": 0.0,
+              "z": 40.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/target.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.9,
+              "y": 1.9,
+              "z": 0.12
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.95,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 60.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "PopUpTarget3DComponent",
+          "fields": {
+            "downFor": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Target 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 1.5,
+              "y": 0.0,
+              "z": 46.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/target.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.9,
+              "y": 1.9,
+              "z": 0.12
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.95,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 60.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "PopUpTarget3DComponent",
+          "fields": {
+            "downFor": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Target 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -0.5,
+              "y": 0.0,
+              "z": 54.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/target.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.9,
+              "y": 1.9,
+              "z": 0.12
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.95,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 60.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "PopUpTarget3DComponent",
+          "fields": {
+            "downFor": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Target 4",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 3.0,
+              "y": 0.0,
+              "z": 54.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/target.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.9,
+              "y": 1.9,
+              "z": 0.12
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.95,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 60.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "PopUpTarget3DComponent",
+          "fields": {
+            "downFor": 2.5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Backstop",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -2.0,
+              "z": 60.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 14.0,
+              "y": 4.0,
+              "z": 0.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Range Ammo",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -1.5,
+              "y": -0.09,
+              "z": 34.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ammo.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.3,
+              "y": 0.18,
+              "z": 0.2
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 24,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -8.0,
+              "y": -0.30000001192092896,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -7.300000190734863,
+              "y": -0.30000001192092896,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -6.599999904632568,
+              "y": -0.30000001192092896,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 4",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -8.0,
+              "y": -0.8999999761581421,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 5",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -7.300000190734863,
+              "y": -0.8999999761581421,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Crate 6",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -6.599999904632568,
+              "y": -0.8999999761581421,
+              "z": 6.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/crate.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.6,
+              "y": 0.6,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 8.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ball 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -6.0,
+              "y": -0.30000001192092896,
+              "z": 3.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ball.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.3,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 3.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.5,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ball 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -7.199999809265137,
+              "y": -0.30000001192092896,
+              "z": 3.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ball.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.3,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 3.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.5,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ball 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -8.399999618530273,
+              "y": -0.30000001192092896,
+              "z": 3.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ball.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "sphere",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.3,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 3.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.5,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Grabbable3DComponent",
+          "fields": {
+            "prompt": "Pick up"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Wall N",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.0,
+              "y": -1.5,
+              "z": 20.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.3,
+              "y": 3.0,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Wall S",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.0,
+              "y": -1.5,
+              "z": 14.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.3,
+              "y": 3.0,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Wall W",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -15.0,
+              "y": -1.5,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 3.0,
+              "z": 6.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Wall E1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.0,
+              "y": -1.5,
+              "z": 15.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 3.0,
+              "z": 2.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Wall E2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.0,
+              "y": -1.5,
+              "z": 18.75
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 3.0,
+              "z": 2.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Lintel",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.0,
+              "y": -2.6,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 0.8,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Roof",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.0,
+              "y": -3.125,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 6.6,
+              "y": 0.25,
+              "z": 6.6
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Floor",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.0,
+              "y": -0.02,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 5.7,
+              "y": 0.04,
+              "z": 5.7
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/wood.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Door",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -9.0,
+              "y": 0.0,
+              "z": 16.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": -1.5707963267948966,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/door.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 2.1,
+              "z": 0.08
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.5,
+              "y": -1.05,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Door3DComponent",
+          "fields": {
+            "openAngle": 1.65,
+            "speed": 3.0,
+            "locked": false,
+            "closeAfter": 0.0
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Light",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.0,
+              "y": -2.6,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Light3DComponent",
+          "fields": {
+            "kind": "point",
+            "color": 4294960064,
+            "intensity": 9.0,
+            "range": 9.0,
+            "innerConeAngle": 0.0,
+            "outerConeAngle": 0.7853981633974483
+          }
+        }
+      ]
+    },
+    {
+      "name": "Table",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.5,
+              "y": 0.0,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/table.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.4,
+              "y": 0.9,
+              "z": 0.7
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.45,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pistol",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -12.5,
+              "y": -0.93,
+              "z": 17.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.6,
+              "z": 1.5707963267948966
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/pistol.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.12,
+              "y": 0.2,
+              "z": 0.26
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "pistol",
+            "ammo": 36,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Room Ammo",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -14.2,
+              "y": -0.09,
+              "z": 19.2
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ammo.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.3,
+              "y": 0.18,
+              "z": 0.2
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 24,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tower",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 8.0,
+              "y": -4.0,
+              "z": 12.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 3.0,
+              "y": 8.0,
+              "z": 3.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_dark.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ladder",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 8.0,
+              "y": 0.0,
+              "z": 10.45
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/ladder_8.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.8,
+              "y": 8.3,
+              "z": 0.6
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -4.15,
+              "z": -0.25
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": true,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Ladder3DComponent",
+          "fields": {
+            "facing": 0.0,
+            "speedScale": 1.0
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tower Step",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 10.5,
+              "y": -1.75,
+              "z": 12.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 3.5,
+              "z": 3.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Climb 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.35,
+              "z": 5.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 0.7,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_coral.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Climb 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.6,
+              "z": 7.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 1.2,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_coral.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Climb 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.875,
+              "z": 9.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 2.0,
+              "y": 1.75,
+              "z": 2.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block_coral.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Deck",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.0,
+              "y": -0.04,
+              "z": 26.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 8.0,
+              "y": 0.08,
+              "z": 8.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/wood.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dummy 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 10.0,
+              "y": -0.07999998331069946,
+              "z": 25.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {
+              "JGE_Coral": "assets/materials/enemy_charcoal.material.json",
+              "JGE_Light": "assets/materials/enemy_coral.material.json"
+            },
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "combat_idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "capsule",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.32,
+            "height": 1.2,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.9,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 90.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "HitReaction3DComponent",
+          "fields": {
+            "idleClip": "combat_idle",
+            "hitClip": "hit",
+            "downClip": "dejected",
+            "recoverTime": 3.5
+          }
+        },
+        {
+          "type": "Ragdoll3DComponent",
+          "fields": {
+            "mass": 75.0,
+            "layer": 0,
+            "blendIn": 0.1,
+            "getUpSeconds": 0.9,
+            "recoverTrigger": "",
+            "faceUpParam": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dummy 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -0.07999998331069946,
+              "z": 27.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {
+              "JGE_Coral": "assets/materials/enemy_charcoal.material.json",
+              "JGE_Light": "assets/materials/enemy_coral.material.json"
+            },
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "combat_idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "capsule",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.32,
+            "height": 1.2,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.9,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 90.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "HitReaction3DComponent",
+          "fields": {
+            "idleClip": "combat_idle",
+            "hitClip": "hit",
+            "downClip": "dejected",
+            "recoverTime": 3.5
+          }
+        },
+        {
+          "type": "Ragdoll3DComponent",
+          "fields": {
+            "mass": 75.0,
+            "layer": 0,
+            "blendIn": 0.1,
+            "getUpSeconds": 0.9,
+            "recoverTrigger": "",
+            "faceUpParam": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dummy 3",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 14.5,
+              "y": -0.07999998331069946,
+              "z": 24.5
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/player.glb",
+            "materials": {
+              "JGE_Coral": "assets/materials/enemy_charcoal.material.json",
+              "JGE_Light": "assets/materials/enemy_coral.material.json"
+            },
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "AnimationPlayerComponent",
+          "fields": {
+            "clip": "combat_idle",
+            "speed": 1.0,
+            "loop": true,
+            "playing": true,
+            "crossfade": 0.2
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "capsule",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.32,
+            "height": 1.2,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.9,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 90.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "HitReaction3DComponent",
+          "fields": {
+            "idleClip": "combat_idle",
+            "hitClip": "hit",
+            "downClip": "dejected",
+            "recoverTime": 3.5
+          }
+        },
+        {
+          "type": "Ragdoll3DComponent",
+          "fields": {
+            "mass": 75.0,
+            "layer": 0,
+            "blendIn": 0.1,
+            "getUpSeconds": 0.9,
+            "recoverTrigger": "",
+            "faceUpParam": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lean Wall",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -4.0,
+              "y": -1.3,
+              "z": 26.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 3.0,
+              "y": 2.6,
+              "z": 0.3
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lean Wall Side",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -2.65,
+              "y": -1.3,
+              "z": 27.4
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 0.3,
+              "y": 2.6,
+              "z": 2.5
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/block.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lean Target",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -8.0,
+              "y": 0.0,
+              "z": 30.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/target.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.9,
+              "y": 1.9,
+              "z": 0.12
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.95,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "kinematic",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 60.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "PopUpTarget3DComponent",
+          "fields": {
+            "downFor": 2.5
+          }
+        }
+      ]
+    }
+  ]
+}
