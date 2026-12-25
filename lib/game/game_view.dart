@@ -502,8 +502,8 @@ class _PauseMenu extends StatelessWidget {
   }
 }
 
-/// Shown instead of the game where 3D can't be drawn: the web for now, a
-/// device without Vulkan, Impeller off.
+/// Shown instead of the game where 3D can't be drawn: a phone with neither
+/// Vulkan nor OpenGL ES 3, a browser without WebGL 2, Impeller off.
 class FallbackScreen extends StatelessWidget {
   /// The screen, saying [reason].
   const FallbackScreen({super.key, required this.reason});

@@ -42,7 +42,7 @@ flutter run -t lib/main_editor.dart -d windows      # the game with the editor
 
 With the `just` tool (`ju` is the same): `just game run`, `just game run --editor`, `just game build windows`, `just check`.
 
-Flutter GPU is switched on in each runner (`windows/runner/main.cpp`, `linux/runner/my_application.cc`, the Android manifest, the iOS and macOS `Info.plist`s). Where it can't run — the web for now, a phone without Vulkan — the game shows why instead.
+Flutter GPU is switched on in each runner (`windows/runner/main.cpp`, `linux/runner/my_application.cc`, the Android manifest, the iOS and macOS `Info.plist`s); the web draws with WebGL 2 and needs nothing. Where 3D can't be drawn — a phone with neither Vulkan nor OpenGL ES 3, a browser without WebGL 2 — the game shows why instead.
 
 ## The editor
 
@@ -100,4 +100,4 @@ The kit's own tests (`JustGameEngine/just_game_engine_workspace/plugins/just_fir
 
 ## Platforms
 
-Windows is tested. Android, iOS, macOS and Linux build from the same code but have not been tried. The web shows the fallback screen. On a touch screen the game draws its controls (`OnScreenControls`): the left stick moves, the right stick looks, with FIRE, AIM, JUMP, CROUCH, RUN, USE, RELOAD and SWAP.
+Windows is tested. Android, iOS, macOS and Linux build from the same code but have not been tried. The web build plays in Chrome on Windows; other browsers have not been tried. On a touch screen the game draws its controls (`OnScreenControls`): the left stick moves, the right stick looks, with FIRE, AIM, JUMP, CROUCH, RUN, USE, RELOAD and SWAP.

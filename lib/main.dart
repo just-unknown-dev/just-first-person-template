@@ -11,8 +11,9 @@
 //
 // 3D draws with Flutter GPU, switched on in each platform's runner
 // (windows/runner/main.cpp, linux/runner/my_application.cc, the Android
-// manifest, the iOS and macOS Info.plists). Where it can't run — the web
-// for now, a phone without Vulkan — the game shows why instead.
+// manifest, the iOS and macOS Info.plists). The web draws with
+// WebGL 2. Where neither can — a phone with neither Vulkan nor OpenGL ES 3,
+// a browser without WebGL 2 — the game shows why instead.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
