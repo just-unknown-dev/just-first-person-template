@@ -364,7 +364,6 @@
     },
     {
       "name": "Hands",
-      "enabled": false,
       "parentName": null,
       "components": [
         {
