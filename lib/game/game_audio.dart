@@ -24,9 +24,9 @@ abstract final class GameSounds {
   static const whoosh = 'assets/audio/punch_whoosh.wav';
   static const punchHit = 'assets/audio/punch_hit.wav';
   static const gunshot = 'assets/audio/gunshot.wav';
+  static const quietShot = 'assets/audio/gunshot_quiet.wav';
+  static const explosion = 'assets/audio/explosion.wav';
   static const dryClick = 'assets/audio/dry_click.wav';
-  static const reload = 'assets/audio/reload.wav';
-  static const draw = 'assets/audio/draw.wav';
   static const bulletHit = 'assets/audio/bullet_hit.wav';
   static const doorOpen = 'assets/audio/door_open.wav';
   static const doorClose = 'assets/audio/door_close.wav';
@@ -35,17 +35,43 @@ abstract final class GameSounds {
   static const throwing = 'assets/audio/throw.wav';
   static const hurt = 'assets/audio/hurt.wav';
 
+  /// A shot with each weapon (the pistol's for one without its own).
+  static const shots = {'rifle': 'assets/audio/gunshot_rifle.wav', 'shotgun': 'assets/audio/gunshot_shotgun.wav'};
+
+  /// What the hands do to a gun, by the cue its clip gives
+  /// (`WeaponCue3DEvent.cue`).
+  static const cues = {
+    'draw': 'assets/audio/draw.wav',
+    'magOut': 'assets/audio/mag_out.wav',
+    'magIn': 'assets/audio/mag_in.wav',
+    'slideBack': 'assets/audio/slide_back.wav',
+    'slideHome': 'assets/audio/slide_home.wav',
+    'boltBack': 'assets/audio/bolt_back.wav',
+    'boltHome': 'assets/audio/bolt_home.wav',
+    'shellIn': 'assets/audio/shell_in.wav',
+    'tap': 'assets/audio/tap.wav',
+    'selector': 'assets/audio/selector.wav',
+    'screw': 'assets/audio/screw.wav',
+    'cloth': 'assets/audio/cloth.wav',
+    'pin': 'assets/audio/pin.wav',
+    'throw': throwing,
+    'inject': 'assets/audio/inject.wav',
+  };
+
   /// Every one-shot, loaded before the first is needed.
   static List<String> get all => [
     for (final s in surfaces) ...steps(s),
-    jump, land, slide, mantle, respawn, impact, whoosh, punchHit, gunshot, dryClick,
-    reload, draw, bulletHit, doorOpen, doorClose, button, pickup, throwing, hurt,
+    jump, land, slide, mantle, respawn, impact, whoosh, punchHit, gunshot, quietShot, explosion, dryClick,
+    bulletHit, doorOpen, doorClose, button, pickup, hurt,
+    ...shots.values,
+    ...cues.values,
   ];
 }
 
 /// The sounds the play makes, in 3-D where they happen: the player's steps
 /// by what they land on, its jumps, landings, slides and climbs; blows,
-/// shots and what they hit; reloads and draws; doors, switches, pickups and
+/// shots and what they hit; what the hands do to a gun, as they do it;
+/// explosions; doors, switches, pickups and
 /// throws; being hurt and coming back; things knocking into each other.
 ///
 /// The wind and the music are the level's own (`AudioSourceComponent` and
@@ -93,20 +119,26 @@ class GameAudioSystem extends System {
         if (hit != null) _point(hit.point, GameSounds.punchHit, pitch: _vary(0.06));
       }),
       events.on<WeaponFired3DEvent>((e) {
-        audio.playSfx(GameSounds.gunshot, volume: 0.9, pitch: _vary(0.03));
-        final hit = e.hit;
-        if (hit != null) _point(hit.point, GameSounds.bulletHit, volume: 0.8, pitch: _vary(0.08));
-      }),
-      events.on<WeaponHandled3DEvent>((e) {
-        switch (e.what) {
-          case 'dry':
-            audio.playSfx(GameSounds.dryClick, volume: 0.7);
-          case 'reload':
-            audio.playSfx(GameSounds.reload, volume: 0.8, pitch: 1.6 / e.weapon.reloadTime.clamp(0.5, 4.0));
-          case 'draw':
-            audio.playSfx(GameSounds.draw, volume: 0.6);
+        final shot = e.suppressed ? GameSounds.quietShot : GameSounds.shots[e.weapon.id] ?? GameSounds.gunshot;
+        audio.playSfx(shot, volume: 0.9, pitch: _vary(0.03));
+        // Pellets land together: two are enough to hear.
+        for (final hit in e.hits.take(2)) {
+          _point(hit.point, GameSounds.bulletHit, volume: 0.8, pitch: _vary(0.08));
         }
       }),
+      events.on<WeaponHandled3DEvent>((e) {
+        if (e.what == 'dry' || e.what == 'jammed') audio.playSfx(GameSounds.dryClick, volume: 0.7);
+      }),
+      events.on<WeaponCue3DEvent>((e) {
+        final sound = GameSounds.cues[e.cue];
+        if (sound != null) audio.playSfx(sound, volume: 0.75, pitch: _vary(0.03));
+      }),
+      events.on<Exploded3DEvent>((e) => audio.playSfx(
+        GameSounds.explosion,
+        pitch: _vary(0.05),
+        position3D: Audio3DPosition(e.position.x, e.position.y, e.position.z),
+        settings3D: const Audio3DSettings(minDistance: 6, maxDistance: 120, farCutoff: 1200),
+      )),
       events.on<DoorMoved3DEvent>((e) => _at(e.door, e.open ? GameSounds.doorOpen : GameSounds.doorClose)),
       events.on<Interacted3DEvent>((e) => _at(e.target, GameSounds.button)),
       events.on<ItemTaken3DEvent>((e) => audio.playSfx(GameSounds.pickup, volume: 0.8)),

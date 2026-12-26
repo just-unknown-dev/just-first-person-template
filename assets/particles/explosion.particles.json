@@ -1,0 +1,421 @@
+{
+  "formatVersion": 1,
+  "cullDistance": 150.0,
+  "light": {
+    "color": "#FFFFB060",
+    "intensity": 40.0,
+    "range": 12.0,
+    "duration": 0.45,
+    "curve": [
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.2,
+        0.6
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ],
+    "offset": [
+      0.0,
+      0.0,
+      0.5
+    ]
+  },
+  "emitters": [
+    {
+      "name": "flash",
+      "duration": 0.05,
+      "maxParticles": 2,
+      "bursts": [
+        {
+          "count": 1.0
+        }
+      ],
+      "shape": {
+        "offset": [
+          0.0,
+          0.0,
+          0.4
+        ]
+      },
+      "lifetime": 0.12,
+      "speed": 0.0,
+      "size": 3.0,
+      "color": [
+        [
+          0.0,
+          "#FFFFE6B0"
+        ]
+      ],
+      "intensity": 6.0,
+      "colorOverLife": [
+        [
+          0.0,
+          "#FFFFFFFF"
+        ],
+        [
+          1.0,
+          "#00FFA040"
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          1.0,
+          1.2
+        ]
+      ]
+    },
+    {
+      "name": "fireball",
+      "duration": 0.05,
+      "maxParticles": 24,
+      "bursts": [
+        {
+          "count": [
+            14.0,
+            18.0
+          ]
+        }
+      ],
+      "shape": {
+        "kind": "hemisphere",
+        "radius": 0.4
+      },
+      "lifetime": [
+        0.5,
+        0.8
+      ],
+      "speed": [
+        2.0,
+        4.0
+      ],
+      "size": [
+        0.9,
+        1.3
+      ],
+      "rotation": [
+        0.0,
+        360.0
+      ],
+      "spin": [
+        -90.0,
+        90.0
+      ],
+      "color": [
+        [
+          0.0,
+          "#FFFFD27A"
+        ],
+        [
+          1.0,
+          "#FFFF8A3A"
+        ]
+      ],
+      "intensity": [
+        3.0,
+        4.0
+      ],
+      "colorOverLife": [
+        [
+          0.0,
+          "#FFFFFFFF"
+        ],
+        [
+          0.35,
+          "#FFFF7A30"
+        ],
+        [
+          1.0,
+          "#00401808"
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          0.3,
+          1.1
+        ],
+        [
+          1.0,
+          1.5
+        ]
+      ],
+      "speedOverLife": [
+        [
+          0.0,
+          1.0
+        ],
+        [
+          0.4,
+          0.15
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "gravity": -0.2,
+      "render": {
+        "sprite": "smoke"
+      }
+    },
+    {
+      "name": "shockwave",
+      "duration": 0.05,
+      "maxParticles": 2,
+      "bursts": [
+        {
+          "count": 1.0
+        }
+      ],
+      "lifetime": 0.35,
+      "speed": 0.0,
+      "size": 1.0,
+      "color": [
+        [
+          0.0,
+          "#FFFFD6A0"
+        ]
+      ],
+      "intensity": 2.0,
+      "colorOverLife": [
+        [
+          0.0,
+          "#B3FFFFFF"
+        ],
+        [
+          1.0,
+          "#00FFFFFF"
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0.0,
+          0.5
+        ],
+        [
+          1.0,
+          7.0
+        ]
+      ],
+      "render": {
+        "sprite": "shockwave",
+        "facing": "flat"
+      },
+      "minQuality": "medium"
+    },
+    {
+      "name": "debris",
+      "duration": 0.05,
+      "maxParticles": 40,
+      "bursts": [
+        {
+          "count": [
+            20.0,
+            30.0
+          ]
+        }
+      ],
+      "shape": {
+        "kind": "hemisphere",
+        "radius": 0.3
+      },
+      "lifetime": [
+        1.0,
+        1.8
+      ],
+      "speed": [
+        4.0,
+        9.0
+      ],
+      "size": [
+        0.04,
+        0.09
+      ],
+      "rotation": [
+        0.0,
+        360.0
+      ],
+      "spin": [
+        -720.0,
+        720.0
+      ],
+      "color": [
+        [
+          0.0,
+          "#FF4A4038"
+        ],
+        [
+          1.0,
+          "#FF6E6052"
+        ]
+      ],
+      "gravity": 1.2,
+      "drag": 0.3,
+      "collision": {
+        "mode": "ground",
+        "friction": 0.5
+      },
+      "render": {
+        "sprite": "debris",
+        "blend": "alpha"
+      }
+    },
+    {
+      "name": "sparks",
+      "duration": 0.05,
+      "maxParticles": 60,
+      "bursts": [
+        {
+          "count": [
+            30.0,
+            45.0
+          ]
+        }
+      ],
+      "shape": {
+        "kind": "hemisphere",
+        "radius": 0.3
+      },
+      "lifetime": [
+        0.4,
+        0.9
+      ],
+      "speed": [
+        8.0,
+        16.0
+      ],
+      "size": [
+        0.02,
+        0.035
+      ],
+      "color": [
+        [
+          0.0,
+          "#FFFFE0A0"
+        ],
+        [
+          1.0,
+          "#FFFF9040"
+        ]
+      ],
+      "intensity": [
+        5.0,
+        8.0
+      ],
+      "colorOverLife": [
+        [
+          0.0,
+          "#FFFFFFFF"
+        ],
+        [
+          1.0,
+          "#00FF5020"
+        ]
+      ],
+      "gravity": 1.0,
+      "drag": 1.2,
+      "render": {
+        "sprite": "spark",
+        "facing": "stretched",
+        "lengthScale": 2.0
+      },
+      "minQuality": "medium"
+    },
+    {
+      "name": "smoke",
+      "duration": 0.05,
+      "delay": 0.1,
+      "maxParticles": 30,
+      "bursts": [
+        {
+          "count": [
+            12.0,
+            16.0
+          ]
+        }
+      ],
+      "shape": {
+        "kind": "hemisphere",
+        "radius": 0.8
+      },
+      "lifetime": [
+        2.5,
+        4.0
+      ],
+      "speed": [
+        0.8,
+        2.0
+      ],
+      "size": [
+        1.2,
+        1.8
+      ],
+      "rotation": [
+        0.0,
+        360.0
+      ],
+      "spin": [
+        -20.0,
+        20.0
+      ],
+      "color": [
+        [
+          0.0,
+          "#FF3A3532"
+        ],
+        [
+          1.0,
+          "#FF5A5450"
+        ]
+      ],
+      "colorOverLife": [
+        [
+          0.0,
+          "#00FFFFFF"
+        ],
+        [
+          0.1,
+          "#D9FFFFFF"
+        ],
+        [
+          1.0,
+          "#00FFFFFF"
+        ]
+      ],
+      "sizeOverLife": [
+        [
+          0.0,
+          0.7
+        ],
+        [
+          1.0,
+          2.2
+        ]
+      ],
+      "gravity": -0.05,
+      "drag": 1.4,
+      "noise": {
+        "strength": 0.5,
+        "frequency": 0.5,
+        "scroll": 0.4
+      },
+      "render": {
+        "sprite": "smoke",
+        "blend": "alpha"
+      }
+    }
+  ]
+}

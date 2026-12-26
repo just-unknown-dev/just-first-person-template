@@ -12,9 +12,13 @@ import 'first_person_game.dart';
 const _coral = Color(0xFFF5746F);
 const _ink = Color(0xFF07070F);
 
+/// Behind the HUD's small words, so they read over a pale sky or a gun.
+const _shade = [Shadow(color: Color(0xB3000000), blurRadius: 5)];
+
 /// The game on screen: the 3D view with the hands over it, and the HUD —
 /// a crosshair that widens as aim strays, what the player could use, health
-/// and stamina, the weapon and its rounds, a mark when a blow or a shot
+/// and stamina, the weapon, its rounds and what else is carried, a jam or a
+/// rest for the bipod, a mark when a blow or a shot
 /// lands, a red edge when hurt — and, while the mouse is let go (Escape),
 /// a pause menu with the player's settings. A click on the game holds the
 /// mouse for looking (`engine.input.lockPointerOnClick`, set in
@@ -137,6 +141,15 @@ class _GameViewState extends State<GameView> with SingleTickerProviderStateMixin
               child: _Prompt(text: reach.prompt, keyName: 'F'),
             ),
           ),
+        // What the gun wants: a jam cleared, its bipod down.
+        if (combat != null && (reach?.prompt.isEmpty ?? true))
+          if (_gunPrompt(combat) case (final key, final text))
+            IgnorePointer(
+              child: Align(
+                alignment: const Alignment(0, 0.22),
+                child: _Prompt(text: text, keyName: key),
+              ),
+            ),
         // Health and stamina, bottom left.
         if (health != null)
           Positioned(
@@ -178,6 +191,15 @@ class _GameViewState extends State<GameView> with SingleTickerProviderStateMixin
           _PauseMenu(settings: _settings, onChanged: _change, onResume: () => unawaited(_resume())),
       ],
     );
+  }
+
+  /// What to press about the gun in hand, and what that does; null for
+  /// nothing.
+  static (String, String)? _gunPrompt(FirstPersonCombatComponent combat) {
+    if (combat.state != FirstPersonCombatState.ready) return null;
+    if (combat.isJammed) return ('R', 'Jammed: clear it');
+    if (combat.canSteady && !combat.steadied && combat.weapon.bipodDown != null) return ('Z', 'Rest the bipod');
+    return null;
   }
 
   /// How far the crosshair's arms stand out, in pixels: the weapon's
@@ -351,7 +373,8 @@ class _Arsenal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = combat.weapon;
-    final reloading = combat.state == FirstPersonCombatState.reloading;
+    // Just looked in the magazine: the count stands out for a moment.
+    final checked = combat.sinceCheck < 2.5;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       mainAxisSize: MainAxisSize.min,
@@ -362,16 +385,33 @@ class _Arsenal extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.baseline,
             textBaseline: TextBaseline.alphabetic,
             children: [
-              Text(
-                reloading ? '··' : '${combat.rounds}',
+              if (combat.steadied) const _Tag('BIPOD'),
+              if (combat.isSuppressed) const _Tag('QUIET'),
+              if (w.modes.length > 1) _Tag(combat.mode == FirstPersonFireMode.automatic ? 'AUTO' : 'SINGLE'),
+              AnimatedDefaultTextStyle(
+                duration: const Duration(milliseconds: 160),
                 style: TextStyle(
-                  color: combat.rounds == 0 && !reloading ? _coral : Colors.white,
-                  fontSize: 34,
+                  color: combat.isJammed || combat.rounds == 0 ? _coral : Colors.white,
+                  fontSize: checked ? 48 : 34,
                   fontWeight: FontWeight.w800,
+                  shadows: _shade,
                 ),
+                child: Text(combat.isJammed ? 'JAM' : '${combat.rounds}'),
               ),
-              Text(' / ${combat.reserve}', style: const TextStyle(color: Colors.white60, fontSize: 18, fontWeight: FontWeight.w600)),
+              Text(' / ${combat.reserve}', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600, shadows: _shade)),
             ],
+          ),
+        if (combat.grenades > 0 || combat.syringes > 0)
+          Padding(
+            padding: const EdgeInsets.only(top: 2, bottom: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (combat.grenades > 0) _Supply(keyName: 'G', name: 'GRENADE', count: combat.grenades),
+                if (combat.grenades > 0 && combat.syringes > 0) const SizedBox(width: 14),
+                if (combat.syringes > 0) _Supply(keyName: 'H', name: 'SYRINGE', count: combat.syringes),
+              ],
+            ),
           ),
         const SizedBox(height: 4),
         Row(
@@ -390,6 +430,47 @@ class _Arsenal extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A word on how the gun is set: AUTO, QUIET.
+class _Tag extends StatelessWidget {
+  const _Tag(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(right: 10),
+    child: Text(
+      text,
+      style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1, shadows: _shade),
+    ),
+  );
+}
+
+/// How many of something carried, and the key that uses one.
+class _Supply extends StatelessWidget {
+  const _Supply({required this.keyName, required this.name, required this.count});
+
+  final String keyName, name;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+        decoration: BoxDecoration(color: _ink.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(3)),
+        child: Text(keyName, style: const TextStyle(color: _coral, fontSize: 11, fontWeight: FontWeight.w800)),
+      ),
+      const SizedBox(width: 5),
+      Text(
+        '$name × $count',
+        style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 1, shadows: _shade),
+      ),
+    ],
+  );
 }
 
 class _Slot extends StatelessWidget {
@@ -484,7 +565,8 @@ class _PauseMenu extends StatelessWidget {
                 const Text(
                   'WASD move · Space jump (against a ledge: climb) · Shift sprint · C crouch (at a run: slide) · '
                   'Q/E lean · F use, pick up, put down · Left click punch, fire, throw · Right click aim · '
-                  'R reload · 1/2 or Tab switch · Esc pause',
+                  'R reload, clear a jam · 1 to 4 or Tab switch · V strike · G grenade · H syringe · B automatic or single · '
+                  'X suppressor · Z bipod (at a bench or a wall) · T count the rounds · I look the gun over · Esc pause',
                   style: TextStyle(color: Colors.white60, fontSize: 12, height: 1.5),
                 ),
                 const SizedBox(height: 20),

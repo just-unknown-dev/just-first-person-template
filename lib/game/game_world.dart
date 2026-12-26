@@ -38,8 +38,8 @@ class PopUpTarget3DComponent extends Component {
 }
 
 /// The game's own components and systems: switches that open doors,
-/// targets that fall and stand again, the marks shots leave and the
-/// pistol's flash.
+/// targets that fall and stand again, and what guns and grenades look like
+/// going off.
 abstract final class GameWorld {
   /// Teaches the engine the game's components, so a level saves, loads
   /// and shows them in the editor.
@@ -173,8 +173,9 @@ class GameWorldSystem extends System {
   }
 }
 
-/// The marks shots leave, and the pistol's flash: a point light at the
-/// muzzle for a moment after each shot (the "Muzzle Flash" entity).
+/// What guns and grenades look like going off: a flash and its light at
+/// the muzzle (the "Muzzle Flash" entity), the marks shots leave, an
+/// explosion's fire and smoke, and the jolt it gives the view.
 class GameEffectsSystem extends System implements PerFrame {
   /// Effects for shots fired along [camera].
   GameEffectsSystem({required this.camera});
@@ -182,13 +183,20 @@ class GameEffectsSystem extends System implements PerFrame {
   /// The view.
   final OutputCamera camera;
 
+  /// The effect files (written by `tool/make_effects.dart`).
+  static const String muzzleFlash = 'assets/particles/muzzle_flash.particles.json';
+
+  /// See [muzzleFlash].
+  static const String explosion = 'assets/particles/explosion.particles.json';
+
   /// The most marks kept; the oldest goes first.
-  static const int maxMarks = 48;
+  static const int maxMarks = 72;
 
   final List<Entity> _marks = [];
   final List<double> _ages = [];
-  EventSubscription? _shots;
-  double _flash = 0;
+  final List<EventSubscription> _subscriptions = [];
+  double _flash = 0, _bright = 0;
+  bool _loaded = false;
 
   @override
   int get priority => SystemPriorities.camera - 2;
@@ -199,37 +207,67 @@ class GameEffectsSystem extends System implements PerFrame {
   @override
   void onAddedToWorld() {
     super.onAddedToWorld();
-    _shots ??= world.events.on<WeaponFired3DEvent>((e) {
-      _flash = 0.06;
-      final hit = e.hit;
-      if (hit == null) return;
-      // Something dynamic moves away from its mark: mark only what stays.
-      final rigid = hit.entity?.getComponent<RigidBody3DComponent>();
-      if (rigid != null && rigid.bodyType == Body3DType.dynamic) return;
-      final at = Vector3.copy(hit.point)..addScaled(hit.normal, 0.004);
-      _marks.add(
-        world.createEntityWithComponents([
-          TransformComponent(position: at),
-          Sphere3DComponent(radius: 0.025, color: const Color(0xFF15161A), roughness: 1, castShadows: false),
-        ], name: 'Shot Mark'),
-      );
-      _ages.add(0);
-      if (_marks.length > maxMarks) {
-        world.destroyEntity(_marks.removeAt(0));
-        _ages.removeAt(0);
-      }
-    });
+    if (_subscriptions.isNotEmpty) return;
+    _subscriptions.addAll([
+      world.events.on<WeaponFired3DEvent>((e) {
+        _flash = 0.06;
+        // A suppressor leaves hardly a glow.
+        _bright = e.suppressed ? 1.5 : 14;
+        final muzzle = world.findEntityByName('Muzzle Flash');
+        if (muzzle != null) {
+          _placeAtMuzzle(muzzle);
+          // It stays on the muzzle while the gun kicks.
+          if (!e.suppressed) world.context.particles3D?.play(muzzleFlash, follow: muzzle);
+        }
+        e.hits.forEach(_mark);
+      }),
+      world.events.on<Exploded3DEvent>((e) {
+        world.context.particles3D?.play(explosion, at: e.position, rotation: _upright, scale: e.radius / 5);
+        for (final entity in world.query(const [FirstPersonCameraComponent])) {
+          FirstPersonView.eyeInto(camera, _eye);
+          final near = 1 - (_eye - e.position).length / (e.radius * 4);
+          if (near > 0) entity.getComponent<FirstPersonCameraComponent>()!.kick(visual: 0.05 * near);
+        }
+      }),
+    ]);
   }
 
   @override
   void onRemovedFromWorld() {
-    _shots?.cancel();
-    _shots = null;
+    for (final s in _subscriptions) {
+      s.cancel();
+    }
+    _subscriptions.clear();
     super.onRemovedFromWorld();
+  }
+
+  /// A mark where [hit] landed. Something dynamic moves away from its
+  /// mark: only what stays is marked.
+  void _mark(Physics3DHit hit) {
+    final rigid = hit.entity?.getComponent<RigidBody3DComponent>();
+    if (rigid != null && rigid.bodyType == Body3DType.dynamic) return;
+    final at = Vector3.copy(hit.point)..addScaled(hit.normal, 0.004);
+    _marks.add(
+      world.createEntityWithComponents([
+        TransformComponent(position: at),
+        Sphere3DComponent(radius: 0.025, color: const Color(0xFF15161A), roughness: 1, castShadows: false),
+      ], name: 'Shot Mark'),
+    );
+    _ages.add(0);
+    if (_marks.length > maxMarks) {
+      world.destroyEntity(_marks.removeAt(0));
+      _ages.removeAt(0);
+    }
   }
 
   @override
   void update(double deltaTime) {
+    final particles = world.context.particles3D;
+    if (!_loaded && particles != null) {
+      // Read before the first shot, so that one flashes too.
+      _loaded = true;
+      particles.effects.preload(const [muzzleFlash, explosion]);
+    }
     for (var i = _marks.length - 1; i >= 0; i--) {
       _ages[i] += deltaTime;
       if (_ages[i] > 20 || !_marks[i].isAlive) {
@@ -240,24 +278,37 @@ class GameEffectsSystem extends System implements PerFrame {
     }
   }
 
-  final Vector3 _eye = Vector3.zero(), _fwd = Vector3.zero(), _right = Vector3.zero();
+  static final Quaternion _upright = Quaternion.identity();
+  final Vector3 _eye = Vector3.zero(), _fwd = Vector3.zero();
+
+  /// Puts [entity] at the muzzle, facing as the view does.
+  void _placeAtMuzzle(Entity entity) {
+    final t = entity.getComponent<TransformComponent>();
+    if (t == null) return;
+    t
+      ..position.setFrom(_muzzle())
+      ..setRotation(Particles3D.turnTowards(FirstPersonView.forwardInto(camera, _fwd)))
+      ..settlePrevious();
+  }
+
+  /// Where the muzzle of the gun in hand is seen, or just ahead of the
+  /// eyes before the hands have been drawn.
+  Vector3 _muzzle() {
+    final at = Vector3.zero();
+    for (final entity in world.query(const [FirstPersonViewmodelComponent])) {
+      if (entity.getComponent<FirstPersonViewmodelComponent>()!.muzzleInto(camera, at) != null) return at;
+    }
+    FirstPersonView.eyeInto(camera, at);
+    return at..addScaled(FirstPersonView.forwardInto(camera, _fwd), 0.6);
+  }
 
   @override
   void frame(double deltaTime, double alpha) {
-    final flash = world.findEntityByName('Muzzle Flash');
-    final light = flash?.getComponent<Light3DComponent>();
-    final t = flash?.getComponent<TransformComponent>();
-    if (light == null || t == null) return;
+    final muzzle = world.findEntityByName('Muzzle Flash');
+    final light = muzzle?.getComponent<Light3DComponent>();
+    if (muzzle == null || light == null) return;
+    if (_flash > 0) _placeAtMuzzle(muzzle);
     _flash = math.max(0, _flash - deltaTime);
-    FirstPersonView.eyeInto(camera, _eye);
-    FirstPersonView.forwardInto(camera, _fwd);
-    FirstPersonView.rightInto(camera, _right);
-    t.position
-      ..setFrom(_eye)
-      ..addScaled(_fwd, 0.7)
-      ..addScaled(_right, 0.12)
-      ..y += 0.08;
-    t.settlePrevious();
-    light.intensity = _flash > 0 ? 14 : 0;
+    light.intensity = _flash > 0 ? _bright : 0;
   }
 }

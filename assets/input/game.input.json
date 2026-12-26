@@ -2,7 +2,7 @@
   "format": "just_inputs",
   "version": 3,
   "name": "first_person",
-  "nextId": 111,
+  "nextId": 136,
   "settings": {
     "pressPoint": 0.5,
     "releaseRatio": 0.75,
@@ -173,6 +173,36 @@
       ],
       "size": 0.1,
       "label": "SWAP"
+    },
+    {
+      "id": "strike",
+      "kind": "button",
+      "anchor": [
+        0.5,
+        -0.05
+      ],
+      "size": 0.1,
+      "label": "MELEE"
+    },
+    {
+      "id": "grenade",
+      "kind": "button",
+      "anchor": [
+        0.66,
+        -0.45
+      ],
+      "size": 0.1,
+      "label": "NADE"
+    },
+    {
+      "id": "heal",
+      "kind": "button",
+      "anchor": [
+        -0.86,
+        -0.35
+      ],
+      "size": 0.1,
+      "label": "HEAL"
     }
   ],
   "maps": [
@@ -619,6 +649,181 @@
                 "KeyboardMouse"
               ],
               "path": "<Keyboard>/3"
+            }
+          ]
+        },
+        {
+          "id": "a112",
+          "name": "slot4",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b111",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/4"
+            }
+          ]
+        },
+        {
+          "id": "a116",
+          "name": "strike",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b113",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/v"
+            },
+            {
+              "id": "b114",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/rightStickPress"
+            },
+            {
+              "id": "b115",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/strike"
+            }
+          ]
+        },
+        {
+          "id": "a120",
+          "name": "grenade",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b117",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/g"
+            },
+            {
+              "id": "b118",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/leftShoulder"
+            },
+            {
+              "id": "b119",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/grenade"
+            }
+          ]
+        },
+        {
+          "id": "a124",
+          "name": "heal",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b121",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/h"
+            },
+            {
+              "id": "b122",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/dpad/up"
+            },
+            {
+              "id": "b123",
+              "groups": [
+                "Touch"
+              ],
+              "path": "<OnScreen>/heal"
+            }
+          ]
+        },
+        {
+          "id": "a127",
+          "name": "fireMode",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b125",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/b"
+            },
+            {
+              "id": "b126",
+              "groups": [
+                "Gamepad"
+              ],
+              "path": "<Gamepad>/dpad/down"
+            }
+          ]
+        },
+        {
+          "id": "a129",
+          "name": "attach",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b128",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/x"
+            }
+          ]
+        },
+        {
+          "id": "a131",
+          "name": "steady",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b130",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/z"
+            }
+          ]
+        },
+        {
+          "id": "a133",
+          "name": "checkRounds",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b132",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/t"
+            }
+          ]
+        },
+        {
+          "id": "a135",
+          "name": "inspect",
+          "type": "button",
+          "bindings": [
+            {
+              "id": "b134",
+              "groups": [
+                "KeyboardMouse"
+              ],
+              "path": "<Keyboard>/i"
             }
           ]
         }

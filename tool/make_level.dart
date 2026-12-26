@@ -15,11 +15,14 @@
 //
 // The course, from the start: a low wall to vault (z 5), a ledge to climb
 // (z 12) and stairs down; a tunnel to crouch or slide through (z 22);
-// behind a gate a switch opens, the shooting range (z 34+). Left: the
+// behind a gate a switch opens, the shooting range (z 34+): a rifle and a
+// shotgun on one table, grenades, a syringe and shells on the other, a
+// bench to rest the bipod on, barrels that blow up among the targets. Left: the
 // physics yard (crates and balls to carry and throw) and a room behind a
 // door with the pistol on its table. Right: a tower with an 8 m ladder
-// (jumping off it hurts), ledges to climb, and the sparring dummies on a
-// wooden deck. A lean corner hides a target.
+// (jumping off it hurts; a syringe lies at its foot), ledges to climb with
+// a worn rifle on the last (it jams), and the sparring dummies on a wooden
+// deck. A lean corner hides a target.
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
@@ -63,7 +66,7 @@ void _player() {
     CharacterBody3DComponent(radius: 0.35),
     FirstPersonControllerComponent(),
     FirstPersonInteractorComponent(),
-    FirstPersonCombatComponent(items: ['fists'], reserve: 0),
+    FirstPersonCombatComponent(items: ['fists'], reserve: 0, grenadeModel: 'assets/models/grenade.glb'),
     Health3DComponent(regenRate: 12, regenDelay: 4),
     InputComponent(),
     // The ears: at the player, facing like the camera.
@@ -113,7 +116,7 @@ void _world() {
   _add('Ground', [
     TransformComponent(),
     ModelComponent(model: 'assets/models/ground.glb'),
-    Collider3DComponent(size: Vector3(80, 1, 80), offset: Vector3(0, 0.5, 0)),
+    Collider3DComponent(size: Vector3(80, 1, 110), offset: Vector3(0, 0.5, 15)),
     Surface3DComponent(surface: 'concrete'),
   ]);
   _add('Sun', [
@@ -180,10 +183,64 @@ void _range() {
       PopUpTarget3DComponent(),
     ]);
   }
+  // Barrels among them that blow up when shot to pieces.
+  for (final (i, (x, z)) in const [(3.4, 47.0), (-2.3, 53.0)].indexed) {
+    _add('Barrel ${i + 1}', [
+      TransformComponent(position: Vector3(x, -0.45, z)),
+      ModelComponent(model: 'assets/models/barrel.glb'),
+      Collider3DComponent(shape: Collider3DShape.cylinder, radius: 0.3, height: 0.9),
+      RigidBody3DComponent(mass: 40),
+      Health3DComponent(max: 50),
+      Grenade3DComponent(fuse: 0),
+      Surface3DComponent(surface: 'metal'),
+    ]);
+  }
+  // The firing line: a bench at the height a bipod rests on, the guns on a
+  // table to its left, what else is carried on one to its right.
+  _block('Firing Bench', Vector3(0, 0, 37), Vector3(3.2, 1.12, 0.45), model: 'wood', surface: 'wood');
+  _table('Gun Table', Vector3(-4.4, 0, 35.2));
+  _gun('Rifle', 'rifle', Vector3(-4.25, -0.93, 35.36), yaw: math.pi / 2, ammo: 90);
+  _gun('Shotgun', 'shotgun', Vector3(-4.25, -0.95, 35.02), yaw: math.pi / 2, ammo: 18);
+  _table('Supply Table', Vector3(4.4, 0, 35.2));
+  for (final (i, x) in const [4.05, 4.3].indexed) {
+    _add('Grenades ${i + 1}', [
+      TransformComponent(position: Vector3(x, -0.936, 35.15)),
+      ModelComponent(model: 'assets/models/grenade.glb'),
+      Collider3DComponent(size: Vector3(0.16, 0.2, 0.16)),
+      RigidBody3DComponent(bodyType: Body3DType.static),
+      ItemPickup3DComponent(item: '', ammo: 0, grenades: 2),
+    ]);
+  }
+  _syringe('Range Syringe', Vector3(4.75, -0.917, 35.15));
   _block('Backstop', Vector3(0, 0, 60), Vector3(14, 4, 0.5), model: 'block_dark');
   // Ammunition by the firing line.
   _ammo('Range Ammo', Vector3(-1.5, 0, 34.5));
 }
+
+void _table(String name, Vector3 at) => _add(name, [
+  TransformComponent(position: at),
+  ModelComponent(model: 'assets/models/table.glb'),
+  Collider3DComponent(size: Vector3(1.4, 0.9, 0.7), offset: Vector3(0, -0.45, 0)),
+]);
+
+/// A gun lying on its side at [at], its barrel turned [yaw], with [ammo];
+/// [jams] of its shots jam it, 0–1.
+void _gun(String name, String id, Vector3 at, {double yaw = 0, required int ammo, double jams = 0, String prompt = ''}) =>
+    _add(name, [
+      TransformComponent(position: at)..setEuler(0, yaw, math.pi / 2),
+      ModelComponent(model: 'assets/models/$id.glb'),
+      Collider3DComponent(size: id == 'pistol' ? Vector3(0.12, 0.2, 0.26) : Vector3(0.12, 0.3, 0.86)),
+      RigidBody3DComponent(bodyType: Body3DType.static),
+      ItemPickup3DComponent(item: id, ammo: ammo, jamChance: jams, prompt: prompt),
+    ]);
+
+void _syringe(String name, Vector3 at) => _add(name, [
+  TransformComponent(position: at)..setEuler(math.pi / 2, 0, 0),
+  ModelComponent(model: 'assets/models/syringe.glb'),
+  Collider3DComponent(size: Vector3(0.16, 0.2, 0.16)),
+  RigidBody3DComponent(bodyType: Body3DType.static),
+  ItemPickup3DComponent(item: '', ammo: 0, syringes: 1),
+]);
 
 void _ammo(String name, Vector3 at) => _add(name, [
   TransformComponent(position: Vector3(at.x, at.y - 0.09, at.z)),
@@ -242,18 +299,8 @@ void _room() {
     TransformComponent(position: Vector3(-12, -2.6, 17)),
     Light3DComponent(kind: Light3DKind.point, intensity: 9, range: 9, color: const Color(0xFFFFE3C0)),
   ]);
-  _add('Table', [
-    TransformComponent(position: Vector3(-12.5, 0, 17)),
-    ModelComponent(model: 'assets/models/table.glb'),
-    Collider3DComponent(size: Vector3(1.4, 0.9, 0.7), offset: Vector3(0, -0.45, 0)),
-  ]);
-  _add('Pistol', [
-    TransformComponent(position: Vector3(-12.5, -0.93, 17))..setEuler(0, 0.6, math.pi / 2),
-    ModelComponent(model: 'assets/models/pistol.glb'),
-    Collider3DComponent(size: Vector3(0.12, 0.2, 0.26)),
-    RigidBody3DComponent(bodyType: Body3DType.static),
-    ItemPickup3DComponent(item: 'pistol', ammo: 36),
-  ]);
+  _table('Table', Vector3(-12.5, 0, 17));
+  _gun('Pistol', 'pistol', Vector3(-12.5, -0.93, 17), yaw: 0.6, ammo: 36);
   _ammo('Room Ammo', Vector3(-14.2, 0, 19.2));
 }
 
@@ -273,6 +320,10 @@ void _tower() {
   _block('Climb 1', Vector3(12.5, 0, 5), Vector3(2, 0.7, 2), model: 'block_coral');
   _block('Climb 2', Vector3(12.5, 0, 7), Vector3(2, 1.2, 2), model: 'block_coral');
   _block('Climb 3', Vector3(12.5, 0, 9), Vector3(2, 1.75, 2), model: 'block_coral');
+  // On the highest, a rifle that has seen better days.
+  _gun('Worn Rifle', 'rifle', Vector3(12.5, -1.78, 9), yaw: 1.2, ammo: 60, jams: 0.12, prompt: 'Take the worn rifle');
+  // For who jumps off the tower.
+  _syringe('Tower Syringe', Vector3(10.0, -0.02, 9.8));
 }
 
 void _dummies() {

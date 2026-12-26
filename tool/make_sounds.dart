@@ -34,8 +34,26 @@ void main() {
   _write('throw', [_whoosh(0.3, 500, 2200, seed: 81)], peak: 0.55);
   _write('punch_hit', [_punchHit()], peak: 0.85);
   _write('gunshot', [_gunshot()], peak: 0.9);
+  _write('gunshot_rifle', [_gunshot(seed: 141, seconds: 0.75, boom: 120, crack: 0.006, weight: 0.9, tail: 0.17)], peak: 0.85);
+  _write('gunshot_shotgun', [_gunshot(seed: 142, seconds: 1.2, boom: 78, crack: 0.013, weight: 1.6, tail: 0.32)], peak: 0.95);
+  _write('gunshot_quiet', [_quietShot()], peak: 0.55);
+  _write('explosion', [_explosion()], peak: 0.98);
   _write('dry_click', [_click(0.06, 4200, seed: 90)], peak: 0.5);
-  _write('reload', [_reload()], peak: 0.7);
+  // What the hands do to a gun, each on its own: a clip's cues play them
+  // as they happen (WeaponCue3DEvent).
+  _write('mag_out', [_mix(0.22, [(0, _click(0.08, 2600, seed: 150), 0.7), (0.05, _whoosh(0.15, 900, 1700, seed: 155), 0.35)])], peak: 0.5);
+  _write('mag_in', [_mix(0.2, [(0, _click(0.1, 1900, seed: 151), 1.0), (0.035, _click(0.08, 900, seed: 152), 0.7)])], peak: 0.65);
+  _write('slide_back', [_mix(0.14, [(0, _whoosh(0.07, 2600, 3800, seed: 156), 0.4), (0.05, _click(0.07, 3400, seed: 153), 0.9)])], peak: 0.55);
+  _write('slide_home', [_mix(0.14, [(0, _click(0.09, 2300, seed: 154), 1.0), (0.012, _click(0.06, 1200, seed: 157), 0.6)])], peak: 0.65);
+  _write('bolt_back', [_mix(0.18, [(0, _whoosh(0.09, 1700, 2700, seed: 158), 0.5), (0.07, _click(0.09, 2500, seed: 159), 1.0)])], peak: 0.6);
+  _write('bolt_home', [_mix(0.2, [(0, _click(0.1, 1700, seed: 162), 1.0), (0.014, _click(0.09, 750, seed: 163), 0.8)])], peak: 0.7);
+  _write('shell_in', [_mix(0.18, [(0, _whoosh(0.08, 1200, 2200, seed: 164), 0.35), (0.06, _click(0.09, 1500, seed: 165), 1.0)])], peak: 0.55);
+  _write('tap', [_mix(0.14, [(0, _click(0.1, 700, seed: 166), 1.0), (0.004, _click(0.05, 2100, seed: 167), 0.4)])], peak: 0.6);
+  _write('selector', [_click(0.05, 3900, seed: 168)], peak: 0.45);
+  _write('screw', [_screw()], peak: 0.35);
+  _write('cloth', [_cloth(0.32)], peak: 0.3);
+  _write('pin', [_mix(0.3, [(0, _click(0.05, 5200, seed: 169), 0.8), (0.07, _chime(const [3520.0]), 0.25)])], peak: 0.4);
+  _write('inject', [_mix(0.5, [(0, _click(0.04, 1300, seed: 171), 0.5), (0.03, _whoosh(0.42, 5200, 2600, seed: 172), 0.6)])], peak: 0.4);
   _write('draw', [_draw()], peak: 0.5);
   _write('bullet_hit', [_bulletHit()], peak: 0.7);
   _write('door_open', [_door(opening: true)], peak: 0.6);
@@ -212,19 +230,91 @@ Float64List _punchHit() {
   return out;
 }
 
-/// The pistol: a crack, a low boom and a short tail off the walls.
-Float64List _gunshot() {
-  final r = math.Random(140);
-  final out = _buffer(0.9);
-  final crack = _noise(out.length, r);
-  final tail = _onePoleLow(_noise(out.length, r), 1400);
+/// A shot: a crack dying over [crack] s, a low boom from [boom] Hz and as
+/// heavy as [weight], and a tail off the walls dying over [tail] s. The
+/// pistol's by default.
+Float64List _gunshot({
+  int seed = 140,
+  double seconds = 0.9,
+  double boom = 95,
+  double crack = 0.008,
+  double weight = 1.1,
+  double tail = 0.22,
+}) {
+  final r = math.Random(seed);
+  final out = _buffer(seconds);
+  final snap = _noise(out.length, r);
+  final walls = _onePoleLow(_noise(out.length, r), 1400);
   var phase = 0.0;
   for (var i = 0; i < out.length; i++) {
     final t = i / _rate;
-    phase += (95 - 50 * math.min(1.0, t / 0.15)) / _rate;
-    out[i] = crack[i] * _ar(t, 0.0003, 0.008) * 1.6 +
-        math.sin(2 * math.pi * phase) * math.exp(-t / 0.09) * 1.1 +
-        tail[i] * _ar(t, 0.004, 0.22) * 1.4;
+    phase += (boom - 50 * boom / 95 * math.min(1.0, t / 0.15)) / _rate;
+    out[i] = snap[i] * _ar(t, 0.0003, crack) * 1.6 +
+        math.sin(2 * math.pi * phase) * math.exp(-t / 0.09) * weight +
+        walls[i] * _ar(t, 0.004, tail) * 1.4;
+  }
+  return out;
+}
+
+/// A shot through a suppressor: a soft puff, and the bolt.
+Float64List _quietShot() {
+  final r = math.Random(143);
+  final puff = _onePoleLow(_noise((0.3 * _rate).round(), r), 1100);
+  for (var i = 0; i < puff.length; i++) {
+    final t = i / _rate;
+    puff[i] = puff[i] * _ar(t, 0.001, 0.035) * 2 + math.sin(2 * math.pi * 140 * t) * math.exp(-t / 0.03) * 0.5;
+  }
+  return _mix(0.3, [(0, puff, 1.0), (0.03, _click(0.08, 2300, seed: 144), 0.45)]);
+}
+
+/// A grenade, or a barrel: a crack, a boom that falls away, and a long
+/// rumble with debris in it.
+Float64List _explosion() {
+  final r = math.Random(145);
+  final out = _buffer(2.4);
+  final crack = _noise(out.length, r);
+  final rumble = _onePoleLow(_onePoleLow(_noise(out.length, r), 420), 420);
+  final grit = _svf(_noise(out.length, r), 1800, 1, _BandPass());
+  var phase = 0.0;
+  for (var i = 0; i < out.length; i++) {
+    final t = i / _rate;
+    phase += (30 + 48 * math.exp(-t / 0.12)) / _rate;
+    // Debris: grains that come and go.
+    final fall = t < 0.25 ? 0.0 : math.pow(math.sin(2 * math.pi * 11 * t + 3 * math.sin(2 * math.pi * 1.7 * t)).abs(), 12) * math.exp(-(t - 0.25) / 0.45);
+    out[i] = crack[i] * _ar(t, 0.0005, 0.03) * 1.3 +
+        math.sin(2 * math.pi * phase) * math.exp(-t / 0.35) * 1.5 +
+        rumble[i] * _ar(t, 0.01, 0.6) * 5 +
+        grit[i] * fall * 0.35;
+  }
+  return out;
+}
+
+/// Something screwed on or off: a run of fine clicks.
+Float64List _screw() => _mix(0.34, [
+  for (var i = 0; i < 9; i++) (i * 0.034, _click(0.03, 3000 + 140.0 * (i % 3), seed: 180 + i), 0.6 + 0.4 * math.sin(math.pi * i / 8)),
+]);
+
+/// A sleeve moving: a soft rustle.
+Float64List _cloth(double seconds) {
+  final r = math.Random(161);
+  final out = _buffer(seconds);
+  final cloth = _svf(_noise(out.length, r), 1100, 0.7, _BandPass());
+  for (var i = 0; i < out.length; i++) {
+    final u = i / out.length;
+    out[i] = cloth[i] * math.sin(math.pi * u) * (0.7 + 0.3 * math.sin(2 * math.pi * 3.2 * u));
+  }
+  return out;
+}
+
+/// [sounds] over [seconds], each starting at its own second, at its own
+/// level.
+Float64List _mix(double seconds, List<(double start, Float64List sound, double level)> sounds) {
+  final out = _buffer(seconds);
+  for (final (start, sound, level) in sounds) {
+    final from = (start * _rate).round();
+    for (var i = 0; i < sound.length && from + i < out.length; i++) {
+      out[from + i] += sound[i] * level;
+    }
   }
   return out;
 }
@@ -238,24 +328,6 @@ Float64List _click(double seconds, double hz, {required int seed}) {
     final t = i / _rate;
     out[i] = tick[i] * _ar(t, 0.0003, 0.008) * 2 + math.sin(2 * math.pi * hz * 0.31 * t) * math.exp(-t / 0.01) * 0.3;
   }
-  return out;
-}
-
-/// A reload: the magazine out, in (a firmer clack), the slide racked.
-Float64List _reload() {
-  final out = _buffer(1.5);
-  void at(double start, Float64List sound, double level) {
-    final from = (start * _rate).round();
-    for (var i = 0; i < sound.length && from + i < out.length; i++) {
-      out[from + i] += sound[i] * level;
-    }
-  }
-
-  at(0.18, _click(0.08, 2600, seed: 150), 0.7);
-  at(0.85, _click(0.1, 1900, seed: 151), 1.0);
-  at(0.9, _click(0.08, 900, seed: 152), 0.6);
-  at(1.12, _click(0.07, 3400, seed: 153), 0.8);
-  at(1.24, _click(0.09, 2300, seed: 154), 1.0);
   return out;
 }
 

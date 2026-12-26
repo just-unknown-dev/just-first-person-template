@@ -2,10 +2,10 @@
 // so the template carries no binary file nobody can make again (see
 // LICENSES.md). All but the character's: player.glb (the engine's default
 // character, the body and the sparring dummies), fp_arms.glb (its arms and
-// hands, first-person clips and the pistol on a bone of its own) and
-// pistol.glb are built in Blender from Assets/jge_default
-// (_tools/build_player.ps1, then _tools/fp_arms.py) and copied in; this
-// leaves them alone.
+// hands, first-person clips and the guns on bones of their own) and what
+// they hold (pistol.glb, rifle.glb, shotgun.glb, grenade.glb, syringe.glb)
+// are built in Blender from Assets/jge_default (_tools/build_player.ps1,
+// then _tools/fp_arms.py) and copied in; this leaves them alone.
 //
 //   dart run tool/make_models.dart
 //
@@ -21,7 +21,8 @@ import 'package:just_graphics_engine/fixtures.dart';
 void main() {
   Directory('assets/models').createSync(recursive: true);
   final concrete = _matte(0.4, 0.41, 0.43);
-  _write('ground', [(_box(80, 1, 80, at: (0, -0.5, 0)), concrete)]);
+  // From 40 m behind the start to past the range's backstop.
+  _write('ground', [(_box(80, 1, 110, at: (0, -0.5, 15)), concrete)]);
   _write('block', [(_box(1, 1, 1), _matte(0.6, 0.59, 0.57))]);
   _write('block_dark', [(_box(1, 1, 1), _matte(0.2, 0.21, 0.24))]);
   _write('block_coral', [(_box(1, 1, 1), _matte(0.91, 0.36, 0.33))]);
@@ -82,7 +83,13 @@ void main() {
     for (final (x, z) in const [(-1, -1), (1, -1), (1, 1), (-1, 1)])
       (_box(0.06, 0.84, 0.06, at: (x * 0.64, 0.42, z * 0.29)), _matte(0.2, 0.21, 0.24)),
   ]);
-  for (final name in const ['player', 'fp_arms', 'pistol']) {
+  // A barrel that blows up: 0.9 m tall, about its origin.
+  _write('barrel', [
+    (_cylinder(0.29, 0.88, 28), _matte(0.8, 0.22, 0.17)),
+    for (final y in const [-0.43, -0.15, 0.15, 0.43]) (_cylinder(0.3, 0.035, 28, at: (0, y, 0)), _shiny(0.2, 0.21, 0.24)),
+    (_cylinder(0.294, 0.16, 28), _matte(0.95, 0.78, 0.2)),
+  ]);
+  for (final name in const ['player', 'fp_arms', 'pistol', 'rifle', 'shotgun', 'grenade', 'syringe']) {
     if (!File('assets/models/$name.glb').existsSync()) {
       stderr.writeln('assets/models/$name.glb is missing: copy it from Assets/jge_default (see the top of this file).');
     }

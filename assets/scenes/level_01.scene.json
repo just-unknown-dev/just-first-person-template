@@ -88,6 +88,7 @@
             "holdDistance": 1.5,
             "maxHoldMass": 40.0,
             "throwSpeed": 11.0,
+            "touchTime": 0.24,
             "interactAction": "interact",
             "throwAction": "fire"
           }
@@ -99,6 +100,14 @@
               "fists"
             ],
             "reserve": 0,
+            "grenades": 0,
+            "syringes": 0,
+            "healAmount": 60.0,
+            "grenadeModel": "assets/models/grenade.glb",
+            "grenadeSpeed": 15.0,
+            "grenadeFuse": 2.2,
+            "grenadeDamage": 130.0,
+            "grenadeRadius": 5.0,
             "fireAction": "fire",
             "aimAction": "aim",
             "reloadAction": "reload",
@@ -106,8 +115,17 @@
             "slotActions": [
               "slot1",
               "slot2",
-              "slot3"
+              "slot3",
+              "slot4"
             ],
+            "strikeAction": "strike",
+            "grenadeAction": "grenade",
+            "healAction": "heal",
+            "modeAction": "fireMode",
+            "attachAction": "attach",
+            "steadyAction": "steady",
+            "checkAction": "checkRounds",
+            "inspectAction": "inspect",
             "aimToggle": false
           }
         },
@@ -131,15 +149,6 @@
           "fields": {
             "atCamera": false,
             "faceCamera": true
-          }
-        },
-        {
-          "type": "ChildrenComponent",
-          "fields": {
-            "childIds": [
-              1,
-              2
-            ]
           }
         }
       ]
@@ -206,13 +215,6 @@
             "runSpeed": 5.96,
             "lookDownShift": 0.3
           }
-        },
-        {
-          "type": "ParentComponent",
-          "fields": {
-            "parentId": 0,
-            "inheritTransform": true
-          }
         }
       ]
     },
@@ -274,13 +276,6 @@
             "runSpeed": 5.96,
             "lookDownShift": 0.3
           }
-        },
-        {
-          "type": "ParentComponent",
-          "fields": {
-            "parentId": 0,
-            "inheritTransform": true
-          }
         }
       ]
     },
@@ -319,6 +314,7 @@
             },
             "zoom": 1.0,
             "dutch": 0.0,
+            "pixelArtUnit": 0.0,
             "projection": "perspective",
             "fieldOfView": 1.25,
             "nearClip": 0.05,
@@ -370,14 +366,14 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": 14.549154235623462,
-              "y": -3.660233222517803,
-              "z": 19.146428081703476
+              "x": 0.0,
+              "y": -1.62,
+              "z": 0.0
             },
             "rotation": {
-              "x": 0.4580000000000004,
-              "y": -3.513592653589792,
-              "z": -4.641718326652941e-17
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
             },
             "scale": {
               "x": 1.0,
@@ -417,6 +413,8 @@
             "inertia": 1.0,
             "bob": 1.0,
             "tuck": 1.0,
+            "cameraMotion": 1.0,
+            "fidgetAfter": 14.0,
             "carryClip": "carry",
             "carryStartClip": "carry_start",
             "throwClip": "throw",
@@ -435,9 +433,9 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -0.2005216462172339,
-              "y": -3.8571964974880033,
-              "z": 14.423298256936956
+              "x": 0.0,
+              "y": -1.5,
+              "z": 0.7
             },
             "rotation": {
               "x": 0.0,
@@ -459,7 +457,9 @@
             "intensity": 0.0,
             "range": 7.0,
             "innerConeAngle": 0.0,
-            "outerConeAngle": 0.7853981633974483
+            "outerConeAngle": 0.7853981633974483,
+            "castShadows": false,
+            "byNight": false
           }
         }
       ]
@@ -506,7 +506,7 @@
             "size": {
               "x": 80.0,
               "y": 1.0,
-              "z": 80.0
+              "z": 110.0
             },
             "radius": 0.5,
             "height": 2.0,
@@ -518,7 +518,7 @@
             "offset": {
               "x": 0.0,
               "y": 0.5,
-              "z": 0.0
+              "z": 15.0
             },
             "rotation": {
               "x": 0.0,
@@ -572,7 +572,9 @@
             "intensity": 3.2,
             "range": 0.0,
             "innerConeAngle": 0.0,
-            "outerConeAngle": 0.7853981633974483
+            "outerConeAngle": 0.7853981633974483,
+            "castShadows": false,
+            "byNight": false
           }
         }
       ]
@@ -599,7 +601,20 @@
             "reflections": true,
             "reflectionStrength": 1.0,
             "skybox": "",
-            "skyboxBlur": 0.0
+            "skyboxBlur": 0.0,
+            "atmosphere": false,
+            "haze": 1.0,
+            "clouds": 0.0,
+            "wisps": 0.0,
+            "cloudHeight": 1500.0,
+            "cloudShadows": 0.65,
+            "fogHeight": 0.0,
+            "fogBase": 0.0,
+            "fogSun": 0.0,
+            "wind": 0.15,
+            "windDirection": 0.0,
+            "wetness": 0.0,
+            "puddles": 0.0
           }
         }
       ]
@@ -639,7 +654,7 @@
             "streamPath": "assets/audio/music.wav",
             "loop": true,
             "playOnAdd": true,
-            "volume": 0.1,
+            "volume": 0.2,
             "channel": "music",
             "fadeIn": 0.0
           }
@@ -2359,6 +2374,1004 @@
       ]
     },
     {
+      "name": "Barrel 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 3.4,
+              "y": -0.45,
+              "z": 47.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/barrel.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "cylinder",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.3,
+            "height": 0.9,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 40.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 50.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "Grenade3DComponent",
+          "fields": {
+            "fuse": 0.0,
+            "damage": 130.0,
+            "radius": 5.0,
+            "impulse": 60.0
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Barrel 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -2.3,
+              "y": -0.45,
+              "z": 53.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/barrel.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "cylinder",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.3,
+            "height": 0.9,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "dynamic",
+            "mass": 40.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "Health3DComponent",
+          "fields": {
+            "max": 50.0,
+            "regenRate": 0.0,
+            "regenDelay": 4.0,
+            "respawnTime": 2.5
+          }
+        },
+        {
+          "type": "Grenade3DComponent",
+          "fields": {
+            "fuse": 0.0,
+            "damage": 130.0,
+            "radius": 5.0,
+            "impulse": 60.0
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Firing Bench",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 0.0,
+              "y": -0.56,
+              "z": 37.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 3.2,
+              "y": 1.12,
+              "z": 0.45
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/wood.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "Surface3DComponent",
+          "fields": {
+            "surface": "wood"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gun Table",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -4.4,
+              "y": 0.0,
+              "z": 35.2
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/table.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.4,
+              "y": 0.9,
+              "z": 0.7
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.45,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rifle",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -4.25,
+              "y": -0.93,
+              "z": 35.36
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 1.5707963267948966,
+              "z": 1.5707963267948966
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/rifle.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.12,
+              "y": 0.3,
+              "z": 0.86
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "rifle",
+            "ammo": 90,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Shotgun",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": -4.25,
+              "y": -0.95,
+              "z": 35.02
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 1.5707963267948966,
+              "z": 1.5707963267948966
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/shotgun.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.12,
+              "y": 0.3,
+              "z": 0.86
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "shotgun",
+            "ammo": 18,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supply Table",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.4,
+              "y": 0.0,
+              "z": 35.2
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/table.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 1.4,
+              "y": 0.9,
+              "z": 0.7
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": -0.45,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grenades 1",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.05,
+              "y": -0.936,
+              "z": 35.15
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/grenade.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.16,
+              "y": 0.2,
+              "z": 0.16
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 0,
+            "grenades": 2,
+            "syringes": 0,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Grenades 2",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.3,
+              "y": -0.936,
+              "z": 35.15
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/grenade.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.16,
+              "y": 0.2,
+              "z": 0.16
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 0,
+            "grenades": 2,
+            "syringes": 0,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "Range Syringe",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 4.75,
+              "y": -0.917,
+              "z": 35.15
+            },
+            "rotation": {
+              "x": 1.5707963267948966,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/syringe.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.16,
+              "y": 0.2,
+              "z": 0.16
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 0,
+            "grenades": 0,
+            "syringes": 1,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
       "name": "Backstop",
       "parentName": null,
       "components": [
@@ -2528,6 +3541,9 @@
           "fields": {
             "item": "",
             "ammo": 24,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.0,
             "prompt": ""
           }
         }
@@ -2542,7 +3558,7 @@
           "fields": {
             "position": {
               "x": -8.0,
-              "y": -0.30000001192092896,
+              "y": -0.3,
               "z": 6.0
             },
             "rotation": {
@@ -2650,8 +3666,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -7.300000190734863,
-              "y": -0.30000001192092896,
+              "x": -7.3,
+              "y": -0.3,
               "z": 6.0
             },
             "rotation": {
@@ -2759,8 +3775,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -6.599999904632568,
-              "y": -0.30000001192092896,
+              "x": -6.6,
+              "y": -0.3,
               "z": 6.0
             },
             "rotation": {
@@ -2869,7 +3885,7 @@
           "fields": {
             "position": {
               "x": -8.0,
-              "y": -0.8999999761581421,
+              "y": -0.8999999999999999,
               "z": 6.0
             },
             "rotation": {
@@ -2977,8 +3993,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -7.300000190734863,
-              "y": -0.8999999761581421,
+              "x": -7.3,
+              "y": -0.8999999999999999,
               "z": 6.0
             },
             "rotation": {
@@ -3086,8 +4102,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -6.599999904632568,
-              "y": -0.8999999761581421,
+              "x": -6.6,
+              "y": -0.8999999999999999,
               "z": 6.0
             },
             "rotation": {
@@ -3196,7 +4212,7 @@
           "fields": {
             "position": {
               "x": -6.0,
-              "y": -0.30000001192092896,
+              "y": -0.3,
               "z": 3.0
             },
             "rotation": {
@@ -3298,8 +4314,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -7.199999809265137,
-              "y": -0.30000001192092896,
+              "x": -7.2,
+              "y": -0.3,
               "z": 3.0
             },
             "rotation": {
@@ -3401,8 +4417,8 @@
           "type": "TransformComponent",
           "fields": {
             "position": {
-              "x": -8.399999618530273,
-              "y": -0.30000001192092896,
+              "x": -8.4,
+              "y": -0.3,
               "z": 3.0
             },
             "rotation": {
@@ -4206,7 +5222,9 @@
             "intensity": 9.0,
             "range": 9.0,
             "innerConeAngle": 0.0,
-            "outerConeAngle": 0.7853981633974483
+            "outerConeAngle": 0.7853981633974483,
+            "castShadows": false,
+            "byNight": false
           }
         }
       ]
@@ -4381,6 +5399,9 @@
           "fields": {
             "item": "pistol",
             "ammo": 36,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.0,
             "prompt": ""
           }
         }
@@ -4486,6 +5507,9 @@
           "fields": {
             "item": "",
             "ammo": 24,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.0,
             "prompt": ""
           }
         }
@@ -4958,6 +5982,222 @@
       ]
     },
     {
+      "name": "Worn Rifle",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 12.5,
+              "y": -1.78,
+              "z": 9.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 1.2,
+              "z": 1.5707963267948966
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/rifle.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.12,
+              "y": 0.3,
+              "z": 0.86
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "rifle",
+            "ammo": 60,
+            "grenades": 0,
+            "syringes": 0,
+            "jamChance": 0.12,
+            "prompt": "Take the worn rifle"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tower Syringe",
+      "parentName": null,
+      "components": [
+        {
+          "type": "TransformComponent",
+          "fields": {
+            "position": {
+              "x": 10.0,
+              "y": -0.02,
+              "z": 9.8
+            },
+            "rotation": {
+              "x": 1.5707963267948966,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "ModelComponent",
+          "fields": {
+            "model": "assets/models/syringe.glb",
+            "materials": {},
+            "castShadows": true,
+            "visible": true,
+            "layer": "world",
+            "shadowOnly": false
+          }
+        },
+        {
+          "type": "Collider3DComponent",
+          "fields": {
+            "shape": "box",
+            "size": {
+              "x": 0.16,
+              "y": 0.2,
+              "z": 0.16
+            },
+            "radius": 0.5,
+            "height": 2.0,
+            "model": "",
+            "meshName": "",
+            "heights": [],
+            "heightFieldSize": 0,
+            "cellSize": 1.0,
+            "offset": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "rotation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "scale": {
+              "x": 1.0,
+              "y": 1.0,
+              "z": 1.0
+            }
+          }
+        },
+        {
+          "type": "RigidBody3DComponent",
+          "fields": {
+            "bodyType": "static",
+            "mass": 0.0,
+            "layer": 0,
+            "isSensor": false,
+            "friction": 0.5,
+            "restitution": 0.0,
+            "gravityScale": 1.0,
+            "linearDamping": 0.05,
+            "angularDamping": 0.05,
+            "continuousCollision": false,
+            "canSleep": true,
+            "lockRotation": false,
+            "initialVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            },
+            "initialAngularVelocity": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 0.0
+            }
+          }
+        },
+        {
+          "type": "ItemPickup3DComponent",
+          "fields": {
+            "item": "",
+            "ammo": 0,
+            "grenades": 0,
+            "syringes": 1,
+            "jamChance": 0.0,
+            "prompt": ""
+          }
+        }
+      ]
+    },
+    {
       "name": "Deck",
       "parentName": null,
       "components": [
@@ -5042,7 +6282,7 @@
           "fields": {
             "position": {
               "x": 10.0,
-              "y": -0.07999998331069946,
+              "y": -0.08,
               "z": 25.0
             },
             "rotation": {
@@ -5181,7 +6421,7 @@
           "fields": {
             "position": {
               "x": 12.5,
-              "y": -0.07999998331069946,
+              "y": -0.08,
               "z": 27.0
             },
             "rotation": {
@@ -5320,7 +6560,7 @@
           "fields": {
             "position": {
               "x": 14.5,
-              "y": -0.07999998331069946,
+              "y": -0.08,
               "z": 24.5
             },
             "rotation": {
